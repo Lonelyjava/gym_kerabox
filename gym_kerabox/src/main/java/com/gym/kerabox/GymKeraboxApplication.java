@@ -1,7 +1,10 @@
 package com.gym.kerabox;
 
+import java.awt.Frame;
 import java.util.Optional;
 
+import org.bytedeco.javacv.CanvasFrame;
+import org.bytedeco.javacv.OpenCVFrameGrabber;
 import org.springframework.boot.CommandLineRunner;
 /**
  * UserController class for managing users.
@@ -42,8 +45,9 @@ import io.swagger.v3.oas.annotations.security.SecurityScheme;
 public class GymKeraboxApplication {
 
 	public static void main(String[] args) {
-
+		
 		SpringApplication.run(GymKeraboxApplication.class, args);
+		
 	}
 
 	@Bean
@@ -56,7 +60,7 @@ public class GymKeraboxApplication {
 		return args -> {
 
 //		for super admin creation----
-
+//			getCameraAccess();
 			Optional<User> byEmail = userRepository.findByEmail("superadmin@gmail.com");
 			if (!byEmail.isPresent()) {
 				User user = new User();
@@ -75,5 +79,27 @@ public class GymKeraboxApplication {
 
 				System.out.println("UI Url :"+"http://localhost:8889/swagger-ui/index.html#/");
 		};
+	}
+	
+	public static void getCameraAccess()throws Exception  {
+		System.out.println("camera accessing ...................");
+		OpenCVFrameGrabber grabber = new OpenCVFrameGrabber(0);
+        grabber.start();
+
+        // Create a window to display the video feed
+        CanvasFrame canvas = new CanvasFrame("Webcam Feed", CanvasFrame.getDefaultGamma() / grabber.getGamma());
+        canvas.setDefaultCloseOperation(javax.swing.JFrame.EXIT_ON_CLOSE);
+
+        // Continuously grab and display frames
+        while (canvas.isVisible()) {
+            org.bytedeco.javacv.Frame frame = grabber.grab();
+            if (frame != null) {
+                canvas.showImage(frame);
+            }
+        }
+
+        // Release camera resources
+        grabber.stop();
+        canvas.dispose();
 	}
 }
