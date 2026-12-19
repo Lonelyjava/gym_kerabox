@@ -5,6 +5,7 @@ package com.gym.kerabox.controller;
  * @author Kundan Kumar
  * @version 1.0
  * @since 2026-03-17
+ * 
  */
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.ControllerAdvice;
